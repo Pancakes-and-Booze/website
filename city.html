@@ -6,7 +6,7 @@
 
   <!-- These are rewritten by JS once shows.json loads. Defaults are generic fallbacks. -->
   <title>Pancakes & Booze Art Show</title>
-  <meta name="description" content="Where culture gets fed. The underground art show — free pancakes, real artists, vendors, live DJs, body paint. Support local artists while they're still alive. 500+ shows across 40+ cities.">
+  <meta name="description" content="Where culture gets fed. The underground art show: free pancakes, real artists, vendors, live DJs, body paint. Support local artists while they're still alive. 500+ shows across 40+ cities.">
   <meta name="theme-color" content="#ff2d7b">
 
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -168,7 +168,7 @@
       border-bottom-color: var(--accent);
     }
     .live-address a::after {
-      content: ' →';
+      content: '';
       color: var(--gray);
       transition: color 0.2s;
     }
@@ -179,7 +179,7 @@
       margin-top: 16px;
     }
 
-    /* Pricing line — sits ABOVE the buttons, large + yellow so it pops */
+    /* Pricing line - sits ABOVE the buttons, large + yellow so it pops */
     .live-pricing {
       font-family: var(--font-display);
       font-size: clamp(1.4rem, 3vw, 1.8rem);
@@ -205,7 +205,7 @@
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     }
     .flyer-wrap img { width: 100%; height: auto; display: block; }
-    /* Click-to-enlarge affordance — the anchor fills the wrap and the image
+    /* Click-to-enlarge affordance - the anchor fills the wrap and the image
        lifts slightly on hover so users know it's clickable. */
     .flyer-wrap a { display: block; cursor: zoom-in; }
     .flyer-wrap a img { transition: opacity 0.2s ease, transform 0.2s ease; }
@@ -448,16 +448,16 @@
   </style>
 
   <!-- ════════════ TERMLY CMP ════════════
-       Termly Resource Blocker — MUST be the first <script> tag on the
+       Termly Resource Blocker - MUST be the first <script> tag on the
        page. autoBlock=on auto-blocks known trackers (Meta Pixel, GA via
        Zaraz, etc.) until the visitor grants consent via Termly's banner.
        Cloudflare Zaraz's built-in consent modal must be DISABLED in the
-       Zaraz dashboard — Zaraz fires tags only when this script signals
+       Zaraz dashboard - Zaraz fires tags only when this script signals
        consent via Google Consent Mode v2.
   ════════════ -->
   <script type="text/javascript" src="https://app.termly.io/resource-blocker/49c7ca22-d374-44e5-90e8-60f59c33283e?autoBlock=on"></script>
 
-  <!-- Google Consent Mode bridge — Termly → Zaraz/GA.
+  <!-- Google Consent Mode bridge - Termly -> Zaraz/GA.
        Sets default consent to "denied" per GDPR/CCPA, listens for the
        Termly consent change event, and pushes the result into gtag's
        dataLayer. Cloudflare Zaraz reads Google Consent Mode v2 state
@@ -550,7 +550,7 @@
     </section>
 
     <!-- Flyer renders here only if the show has a flyer_url. JS hides this
-         section entirely when there isn't one — no placeholder card. -->
+         section entirely when there isn't one - no placeholder card. -->
     <section class="flyer-section" id="flyerSection" hidden>
       <div class="container">
         <div class="flyer-wrap" id="flyerWrap"></div>
@@ -565,7 +565,7 @@
         <div class="city-eyebrow">Pancakes &amp; Booze</div>
         <h1 class="city-name" id="dormantCityName"></h1>
 
-        <!-- "New date coming soon" image — drops into the same visual slot
+        <!-- "New date coming soon" image - drops into the same visual slot
              that the live state's flyer occupies, so dormant cities don't
              feel empty. Swap the file in /images/coming-soon.png to update. -->
         <div class="coming-soon-wrap">
@@ -661,7 +661,7 @@
 
   <script>
     // ────────────────────────────────────────────────────────────
-    // CONFIG — paste your Apps Script Web App URL here after deploy
+    // CONFIG - paste your Apps Script Web App URL here after deploy
     // (The /exec URL that Apps Script gives you when you publish.)
     // ────────────────────────────────────────────────────────────
     const LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzTnnoYTfxBtNKgwftFKq9m153UQeg1xwTviqfSMpzwMG2870vlm9hJeiBn0yo7CPb8/exec';
@@ -692,15 +692,15 @@
     // Derive slug. Prefers ?slug=austin (used for local testing without
     // _redirects, e.g. file:///.../city.html?slug=austin or
     // http://localhost:8000/city.html?slug=austin). Falls back to the URL
-    // path: /chicago → "chicago", /chicago/ → "chicago",
-    // /tickets/chicago → "chicago" (last segment wins).
+    // path: /chicago -> "chicago", /chicago/ -> "chicago",
+    // /tickets/chicago -> "chicago" (last segment wins).
     function slugFromPath() {
       const qp = new URLSearchParams(window.location.search).get('slug');
       if (qp) return qp.trim().toLowerCase();
       const p = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
       const parts = p.split('/').filter(Boolean);
       // If we landed on city.html itself with no slug, treat as empty (will
-      // show the "City not found" state — useful as a sanity signal).
+      // show the "City not found" state - useful as a sanity signal).
       const last = parts[parts.length - 1] || '';
       if (last === 'city.html' || last === 'index.html') return '';
       return last;
@@ -724,7 +724,7 @@
     // Fallback display names for slugs that are in _redirects but don't
     // (yet) have a row in the Shows sheet. Prevents "City not found"
     // on brand-new cities while they wait for a first show to be booked.
-    // When a city DOES have a sheet row, that row wins — this is only a
+    // When a city DOES have a sheet row, that row wins - this is only a
     // safety net for the dormant state.
     const CITY_FALLBACKS = {
       albuquerque: 'Albuquerque', atlanta: 'Atlanta', austin: 'Austin',
@@ -751,7 +751,7 @@
     // Render LIVE state
     // ────────────────────────────────────────────────────────────
     // Sheet stores prices as bare numbers ("15", "20"). Add the dollar sign
-    // defensively — but leave non-numeric values like "Free" or "TBD" alone,
+    // defensively - but leave non-numeric values like "Free" or "TBD" alone,
     // and don't double-prefix if someone already typed "$15".
     function formatPrice(p) {
       if (!p) return null;
@@ -766,7 +766,7 @@
       document.getElementById('liveCityName').textContent = show.city || '';
       document.getElementById('liveDate').textContent = show.date_display || '';
 
-      // Venue line: "Far Out Lounge & Stage · 8p–Midnight · 18+"
+      // Venue line: "Far Out Lounge & Stage · 8p-Midnight · 18+"
       // Each piece only joins if it exists.
       const venueParts = [];
       if (show.venue)      venueParts.push(show.venue);
@@ -774,7 +774,7 @@
       if (show.age)        venueParts.push(show.age);
       document.getElementById('liveVenue').textContent = venueParts.join(' · ');
 
-      // Address — clickable Maps link directly under venue line
+      // Address - clickable Maps link directly under venue line
       const addressEl = document.getElementById('liveAddress');
       if (show.address) {
         const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(show.address);
@@ -783,7 +783,7 @@
         addressEl.hidden = true;
       }
 
-      // Pricing line above buttons — "$15 ADV / $20 Day of"
+      // Pricing line above buttons - "$15 ADV / $20 Day of"
       // (Note: CSS uppercases the line, so input casing doesn't matter.)
       const adv = formatPrice(show.early_bird_price);
       const dof = formatPrice(show.day_of_price);
@@ -809,9 +809,9 @@
       buttons.push(`<a href="${escapeAttr(exhibitUrl)}" class="btn btn-outline"${exhibitTarget}>Exhibit Your Art</a>`);
       btnContainer.innerHTML = buttons.join('');
 
-      // Flyer — only show the section if a flyer_url exists. No placeholder.
+      // Flyer - only show the section if a flyer_url exists. No placeholder.
       // Wrapping in an <a target="_blank"> gives users click-to-enlarge
-      // (full-size in a new tab) AND enables right-click → Save Image As
+      // (full-size in a new tab) AND enables right-click -> Save Image As
       // on the enlarged view. One line of markup, covers both use cases.
       if (show.flyer_url) {
         const flyerSrc = escapeAttr(show.flyer_url);
@@ -824,8 +824,8 @@
       }
 
       // SEO: update title, description, OG tags
-      const title = `Pancakes & Booze ${show.city || ''} — ${show.date_display || 'Upcoming Show'} | Art Show`;
-      const desc = `${show.city || ''} — ${show.date_display || ''}${show.venue ? ' at ' + show.venue : ''}. Where culture gets fed. Free pancakes, real artists, vendors, live DJs, body paint.`;
+      const title = `Pancakes & Booze ${show.city || ''}: ${show.date_display || 'Upcoming Show'} | Art Show`;
+      const desc = `${show.city || ''}: ${show.date_display || ''}${show.venue ? ' at ' + show.venue : ''}. Where culture gets fed. Free pancakes, real artists, vendors, live DJs, body paint.`;
       document.title = title;
       setMeta('description', desc);
       setProp('og:title', title);
@@ -888,12 +888,12 @@
             body: JSON.stringify(payload)
           });
           msg.className = 'notify-msg success';
-          msg.textContent = `Thanks ${payload.first_name} — we'll be in touch when the next ${cityName} show drops.`;
+          msg.textContent = `Thanks ${payload.first_name}! We'll be in touch when the next ${cityName} show drops.`;
 
           // Fire Lead conversions via Zaraz (routes to Meta CAPI server-side)
           // and GA4. em/fn/ln are passed as event properties so Zaraz can
           // apply Advanced Matching without client-side hashing. Wrapped in
-          // try/catch — a tracking failure must never break the form
+          // try/catch - a tracking failure must never break the form
           // success UX.
           try {
             if (typeof zaraz === 'object' && typeof zaraz.track === 'function') {
@@ -926,7 +926,7 @@
 
       // SEO
       const title = `Pancakes & Booze ${cityName} | Next Show Coming Soon`;
-      const desc = `No show on the ${cityName} calendar right now — sign up to hear first when tickets drop.`;
+      const desc = `No show on the ${cityName} calendar right now. Sign up to hear first when tickets drop.`;
       document.title = title;
       setMeta('description', desc);
       setProp('og:title', title);

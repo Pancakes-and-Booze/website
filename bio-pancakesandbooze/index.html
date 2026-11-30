@@ -484,7 +484,7 @@
        FAQ ACCORDION
        Content is fetched from pancakesandbooze.com/faq.json and rendered
        inline (no navigation away from the bio page). If the fetch fails,
-       the whole FAQ section is hidden — see loadFaq().
+       the whole FAQ section is hidden - see loadFaq().
     ═══════════════════════════════════════ */
     button.btn-outline {
       width: 100%;
@@ -695,7 +695,7 @@
       <a class="city-notify"
          href="https://pancakesandbooze.com/locations#shows"
          target="_blank" rel="noopener">
-        Don't see your city? Get notified →
+        Don't see your city? Get notified
       </a>
 
     </div>
@@ -756,7 +756,7 @@
   /* ── Append UTM params to a URL ── */
   function addUtm(url, slug, button) {
     if (!url || url === '#') return url;
-    if (url.includes('utm_')) return url;          // already tagged — leave untouched
+    if (url.includes('utm_')) return url;          // already tagged - leave untouched
     const year = new Date().getFullYear();
     const params = 'utm_source=bio&utm_medium=link'
       + '&utm_campaign=' + slug + '-show-' + year
@@ -793,7 +793,6 @@
            target="_blank" rel="noopener"
            data-slug="${escAttr(show.slug)}" data-action="tickets">
           <span class="btn-primary-label">Get Tickets</span>
-          <span class="btn-primary-arrow">→</span>
         </a>
         <div class="btn-subtitle">${subtitle}</div>
       </div>
@@ -808,7 +807,6 @@
             <div class="btn-outline-title">Exhibit Your Art</div>
             <div class="btn-outline-sub">Salon-style wall hang · No commission</div>
           </div>
-          <span class="btn-outline-arrow">→</span>
         </a>
         <a class="btn-outline"
            href="${escAttr(addUtm(show.vendor_link, show.slug, 'vendor-apply'))}"
@@ -818,7 +816,6 @@
             <div class="btn-outline-title">Table Vendor</div>
             <div class="btn-outline-sub">Table space · Goods &amp; more</div>
           </div>
-          <span class="btn-outline-arrow">→</span>
         </a>
       </div>
 
@@ -977,7 +974,7 @@
      Tabs (Artists / Vendors / Live Painting) + single-open accordion,
      mirroring the FAQ section on pancakesandbooze.com. Rendered into both
      the desktop right-column container and the mobile one. If the fetch
-     fails for any reason, both FAQ sections are hidden — the rest of the
+     fails for any reason, both FAQ sections are hidden - the rest of the
      page is unaffected. */
   const FAQ_URL = 'https://pancakesandbooze.com/faq.json';
   const FAQ_CATEGORIES = ['Artists', 'Vendors', 'Live Painting'];
@@ -1092,7 +1089,7 @@
         });
       });
     } catch (err) {
-      /* faq.json unreachable/malformed — hide the FAQ sections entirely. */
+      /* faq.json unreachable/malformed - hide the FAQ sections entirely. */
       document.querySelectorAll('.faq-standalone, .mobile-faq').forEach(el => {
         el.style.display = 'none';
       });
@@ -1106,7 +1103,7 @@
     if (!show) return;
 
     if (!isMobile()) {
-      /* Switched to desktop — ensure right panel is populated */
+      /* Switched to desktop - ensure right panel is populated */
       document.querySelectorAll('.accordion-panel').forEach(p => p.classList.remove('open'));
       document.querySelector(`.show-card[data-slug="${selectedSlug}"]`)?.classList.add('selected');
 

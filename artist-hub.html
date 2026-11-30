@@ -267,7 +267,7 @@
 
     /* Mobile: show-left-col dissolves so its children stack in the grid */
     .show-left-col { display: contents; }
-    /* Mobile order: show card → map → flyer */
+    /* Mobile order: show card -> map -> flyer */
     @media (max-width: 859px) {
       .show-card  { order: 1; }
       .map-card   { order: 2; }
@@ -623,7 +623,7 @@
     }
     .phase-card .phase-hack strong { color: var(--yellow); }
 
-    /* Card 6 of the Growth Kit grid — the Cheat Sheet card. Sits inside
+    /* Card 6 of the Growth Kit grid - the Cheat Sheet card. Sits inside
        .growth-phases as a sixth tile, visually distinct with an accent
        border, a pink star instead of a number, and a yellow-accented
        Hashtag Toolkit block. */
@@ -792,7 +792,7 @@
   <a href="#main" class="skip-link">Skip to content</a>
 
   <div class="announcement">
-    Artist Hub &mdash; everything you need to know for show day
+    Artist Hub: everything you need to know for show day
   </div>
 
   <nav>
@@ -833,7 +833,7 @@
           <div class="show-card">
             <h3>Your Show</h3>
             <div class="show-city-row">
-              <div class="show-city" id="snapshotCity">&mdash;</div>
+              <div class="show-city" id="snapshotCity">-</div>
               <div class="show-date" id="snapshotDate"></div>
             </div>
             <dl class="show-grid-details" id="snapshotGrid"></dl>
@@ -856,7 +856,7 @@
           <div class="loadin-address" id="loadInAddress" hidden>
             <div class="loadin-eyebrow">Load-In &amp; Check-In Address</div>
             <div class="loadin-street">Lago Ilmen 146</div>
-            <p class="loadin-note">Mexico City &mdash; this is <strong>not</strong> the bar entrance. Check in with the security guard at this door.</p>
+            <p class="loadin-note">Mexico City: this is <strong>not</strong> the bar entrance. Check in with the security guard at this door.</p>
             <div class="loadin-links">
               <a href="https://www.google.com/maps/search/?api=1&amp;query=19.4404805%2C-99.1814501" target="_blank" rel="noopener">Open In Google Maps</a>
               <a href="https://www.google.com/maps/@19.4404805,-99.1814501,2244a,90y,48.34h,83.49t/data=!3m7!1e1!3m5!1senyvx1RXsYw0Wmow_Fy2gg!2e0!7i16384!8i8192" target="_blank" rel="noopener">See The Door</a>
@@ -865,11 +865,11 @@
           <div class="map-pair" id="mapPair" hidden>
             <figure>
               <div class="map-frame" id="mapLoadIn"></div>
-              <figcaption><strong>1 &middot; Load-In &amp; Check-In</strong>Lago Ilmen 146 &mdash; artists, vendors, and all gear come in here.</figcaption>
+              <figcaption><strong>1. Load-In &amp; Check-In</strong>Lago Ilmen 146: artists, vendors, and all gear come in here.</figcaption>
             </figure>
             <figure>
               <div class="map-frame" id="mapEntrance"></div>
-              <figcaption><strong>2 &middot; Show Night Entrance</strong>Pinche Gringo, Lago Iseo 296 &mdash; walk straight back to the stairs.</figcaption>
+              <figcaption><strong>2. Show Night Entrance</strong>Pinche Gringo, Lago Iseo 296. Walk straight back to the stairs.</figcaption>
             </figure>
           </div>
           <div class="map-frame" id="mapFrame">
@@ -898,11 +898,11 @@
           <div class="six-card" id="arrival">
             <span class="six-card-num">01</span>
             <h3>Check-In &amp; Arrival</h3>
-            <p id="arrivalGeneric">Have your <strong>Artist QR code</strong> ready on your phone. Check-in is <strong id="checkInWindow">1 PM &ndash; 5 PM</strong>. Our greeting team scans you in and helps you find your section.</p>
+            <p id="arrivalGeneric">Have your <strong>Artist QR code</strong> ready on your phone. Check-in is <strong id="checkInWindow">1 PM - 5 PM</strong>. Our greeting team scans you in and helps you find your section.</p>
             <div id="arrivalMX" hidden>
-              <p class="arrival-lead">Load-in is at <strong>Lago Ilmen 146</strong> &mdash; not the bar entrance. Check-in is <strong id="checkInWindowMX">1 PM &ndash; 5 PM</strong>.</p>
+              <p class="arrival-lead">Load-in is at <strong>Lago Ilmen 146</strong>, not the bar entrance. Check-in is <strong id="checkInWindowMX">1 PM - 5 PM</strong>.</p>
               <ol class="arrival-steps">
-                <li><strong>Security guard first.</strong> Give the guard your name and info to sign in &mdash; and <strong>sign out with the guard every time you leave.</strong></li>
+                <li><strong>Security guard first.</strong> Give the guard your name and info to sign in, and <strong>sign out with the guard every time you leave.</strong></li>
                 <li><strong>Back right corner, up the stairs.</strong> The guard points you the rest of the way.</li>
                 <li><strong>First door on the right</strong> is P&amp;B check-in. Have your <strong>Artist QR code</strong> ready on your phone.</li>
                 <li><strong>Show night:</strong> come in through the public <strong>Pinche Gringo</strong> entrance and walk straight back to the stairs.</li>
@@ -921,20 +921,20 @@
             <span class="six-card-num">03</span>
             <h3>Tools &amp; Hardware</h3>
             <p>We provide <strong>screws, drivers, and pushpins</strong>.</p>
-            <span class="tech-note"><strong>Community Note:</strong> Protect fellow artists &mdash; use our provided screws to avoid penetrating the other side of the wall.</span>
+            <span class="tech-note"><strong>Community Note:</strong> Protect fellow artists. Use our provided screws to avoid penetrating the other side of the wall.</span>
             <a href="#hardware" class="card-action">View Specs</a>
           </div>
 
           <div class="six-card" id="sales">
             <span class="six-card-num">04</span>
             <h3>Sales &amp; Connectivity</h3>
-            <p><strong>0% commission.</strong> You keep 100% of every sale. <strong>No guest Wi-Fi</strong> is provided &mdash; make sure your POS (Square, Venmo, Cash App, etc.) works on cellular data.</p>
+            <p><strong>0% commission.</strong> You keep 100% of every sale. <strong>No guest Wi-Fi</strong> is provided, so make sure your POS (Square, Venmo, Cash App, etc.) works on cellular data.</p>
           </div>
 
           <div class="six-card">
             <span class="six-card-num">05</span>
             <h3>Live Painting</h3>
-            <p>Setup begins at <strong id="livePaintStart">check your acceptance email</strong>. <strong>Drop cloths are mandatory.</strong> Bring your own supplies &mdash; we provide the space and the crowd.</p>
+            <p>Setup begins at <strong id="livePaintStart">check your acceptance email</strong>. <strong>Drop cloths are mandatory.</strong> Bring your own supplies. We provide the space and the crowd.</p>
           </div>
 
           <div class="six-card">
@@ -960,7 +960,7 @@
                  loading="lazy">
             <span class="hardware-diagram-zoom" aria-hidden="true">Tap to zoom</span>
           </button>
-          <figcaption>Acceptable Hanging Methods &mdash; tap to view in detail.</figcaption>
+          <figcaption>Acceptable Hanging Methods: tap to view in detail.</figcaption>
         </figure>
       </section>
 
@@ -987,16 +987,16 @@
         <h2>Critical Rules &amp; Logistics</h2>
 
         <h3>Adhesives</h3>
-        <p>Double-sided tape works well for prints and flat-backed, lighter artwork. Use enough to support the weight &mdash; nothing&rsquo;s sadder than a piece on the floor at 9 PM. <strong>Artists must bring their own tape</strong> or 3M adhesive strips.</p>
+        <p>Double-sided tape works well for prints and flat-backed, lighter artwork. Use enough to support the weight. Nothing&rsquo;s sadder than a piece on the floor at 9 PM. <strong>Artists must bring their own tape</strong> or 3M adhesive strips.</p>
 
         <h3>The &ldquo;No Table&rdquo; Rule</h3>
-        <p>No standard tables or TV trays in the gallery &mdash; they eat wall and floor space and lower venue capacity. <strong>Low-profile stools or floor bins</strong> are permitted, kept beneath your hanging work, for prints and merch.</p>
+        <p>No standard tables or TV trays in the gallery. They eat wall and floor space and lower venue capacity. <strong>Low-profile stools or floor bins</strong> are permitted, kept beneath your hanging work, for prints and merch.</p>
 
         <h3>Assistants</h3>
         <p>Help is welcome for load-in (check-in window above). Any assistant <strong>staying for the show (8 PM+) must have a General Admission ticket</strong>. No exceptions on the guest list.</p>
 
         <h3>Self-Management &amp; Tear-Down</h3>
-        <p>Artists are 100% responsible for their own sales, card readers, and cash bags. No on-site storage for extra inventory. All artwork must leave the venue with you that night &mdash; we don&rsquo;t have venue access after we leave, and we can&rsquo;t retrieve work for you. Pancakes &amp; Booze and the venue are not responsible for left-behind or damaged work.</p>
+        <p>Artists are 100% responsible for their own sales, card readers, and cash bags. No on-site storage for extra inventory. All artwork must leave the venue with you that night. We don&rsquo;t have venue access after we leave, and we can&rsquo;t retrieve work for you. Pancakes &amp; Booze and the venue are not responsible for left-behind or damaged work.</p>
       </section>
 
       <!-- ════════════ ARTIST GROWTH KIT ════════════ -->
@@ -1004,7 +1004,7 @@
         <h2 class="section-title">The Artist Growth Kit</h2>
 
         <div class="growth-intro">
-          <p><strong>The 2026 Strategy.</strong> We don&rsquo;t just want you to show up &mdash; we want you to sell out and grow your following. People don&rsquo;t buy a canvas; they buy the person behind it. Stop &ldquo;posting art&rdquo; and start documenting the journey.</p>
+          <p><strong>The 2026 Strategy.</strong> We don&rsquo;t just want you to show up. We want you to sell out and grow your following. People don&rsquo;t buy a canvas; they buy the person behind it. Stop &ldquo;posting art&rdquo; and start documenting the journey.</p>
         </div>
 
         <div class="growth-phases">
@@ -1022,9 +1022,9 @@
             <h3>The Work-In-Progress &ldquo;Hook&rdquo;</h3>
             <div class="phase-row"><strong>Content:</strong> The &ldquo;Ugly Phase&rdquo; deep-dive.</div>
             <div class="phase-row"><strong>Structure:</strong></div>
-            <div class="phase-row">&bull; 0&ndash;3s: Blank canvas or chaotic palette &mdash; stop the scroll.</div>
-            <div class="phase-row">&bull; 3&ndash;7s: Fast-cut painting clips synced to a trending beat.</div>
-            <div class="phase-row">&bull; 7&ndash;10s: The &ldquo;wait for it&rdquo; reveal of a specific detail.</div>
+            <div class="phase-row">&bull; 0-3s: Blank canvas or chaotic palette to stop the scroll.</div>
+            <div class="phase-row">&bull; 3-7s: Fast-cut painting clips synced to a trending beat.</div>
+            <div class="phase-row">&bull; 7-10s: The &ldquo;wait for it&rdquo; reveal of a specific detail.</div>
             <div class="phase-hack"><strong>Growth Hack:</strong> Add text: &ldquo;Save this for your Inspo folder.&rdquo; Saves are the #1 growth signal in 2026.</div>
           </div>
 
@@ -1050,10 +1050,10 @@
             <h3>After the Event: Social Proof</h3>
             <div class="phase-row"><strong>Content:</strong> Recap and gratitude.</div>
             <div class="phase-row"><strong>The shot:</strong> You holding a &ldquo;Sold&rdquo; piece, or shaking hands with a new collector.</div>
-            <div class="phase-hack"><strong>Growth Hack:</strong> Share User-Generated Content. Repost every story a fan tags you in &mdash; it builds massive trust for your next show.</div>
+            <div class="phase-hack"><strong>Growth Hack:</strong> Share User-Generated Content. Repost every story a fan tags you in. It builds massive trust for your next show.</div>
           </div>
 
-          <!-- Card 6: The Cheat Sheet (visually distinct — pink star instead
+          <!-- Card 6: The Cheat Sheet (visually distinct - pink star instead
                of a number, accent border, Hashtag Toolkit block) -->
           <div class="phase-card phase-card--cheat">
             <div class="phase-star" aria-hidden="true">&#9733;</div>
@@ -1089,23 +1089,23 @@
           <ul>
             <li>
               <input type="checkbox" id="chk-qr">
-              <label for="chk-qr"><strong>Artist QR Code</strong> &mdash; from your Eventbrite email. Required for check-in.</label>
+              <label for="chk-qr"><strong>Artist QR Code</strong>: from your Eventbrite email. Required for check-in.</label>
             </li>
             <li>
               <input type="checkbox" id="chk-hw">
-              <label for="chk-hw"><strong>Hanging Hardware</strong> &mdash; screws and pushpins provided; BYO tape or 3M strips for prints/light work.</label>
+              <label for="chk-hw"><strong>Hanging Hardware</strong>: screws and pushpins provided; BYO tape or 3M strips for prints/light work.</label>
             </li>
             <li>
               <input type="checkbox" id="chk-cards">
-              <label for="chk-cards"><strong>Title Cards</strong> &mdash; max index card size (about 3&times;5 in), with pricing and your payment QR.</label>
+              <label for="chk-cards"><strong>Title Cards</strong>: max index card size (about 3&times;5 in), with pricing and your payment QR.</label>
             </li>
             <li>
               <input type="checkbox" id="chk-data">
-              <label for="chk-data"><strong>Cellular Data</strong> &mdash; your POS must work without Wi-Fi.</label>
+              <label for="chk-data"><strong>Cellular Data</strong>: your POS must work without Wi-Fi.</label>
             </li>
             <li>
               <input type="checkbox" id="chk-cloth">
-              <label for="chk-cloth"><strong>Drop Cloth</strong> &mdash; live painters only.</label>
+              <label for="chk-cloth"><strong>Drop Cloth</strong>: live painters only.</label>
             </li>
           </ul>
         </div>
@@ -1114,7 +1114,7 @@
       <!-- SUPPORT -->
       <section class="rules-section">
         <h2>Need Help?</h2>
-        <p>Email <a href="mailto:info@pancakesandbooze.com?subject=Artist%20Hub">info@pancakesandbooze.com</a> with subject &ldquo;Artist Hub&rdquo; and we&rsquo;ll get back to you. Need to cancel? <a href="mailto:info@pancakesandbooze.com?subject=Cancellation">Email us</a> as soon as possible &mdash; we plan supplies and crew based on confirmed artist count.</p>
+        <p>Email <a href="mailto:info@pancakesandbooze.com?subject=Artist%20Hub">info@pancakesandbooze.com</a> with subject &ldquo;Artist Hub&rdquo; and we&rsquo;ll get back to you. Need to cancel? <a href="mailto:info@pancakesandbooze.com?subject=Cancellation">Email us</a> as soon as possible. We plan supplies and crew based on confirmed artist count.</p>
         <p>Policy questions not covered here? See the <a href="/#faq">main FAQ</a>.</p>
       </section>
 
@@ -1172,7 +1172,7 @@
     (async function () {
       const params = new URLSearchParams(window.location.search);
       // Normalize ?city= down to letters+digits. Links get copied out of
-      // Markdown, chat and email and pick up junk on the way — '?city=Seattle]'
+      // Markdown, chat and email and pick up junk on the way - '?city=Seattle]'
       // is a real one we saw. Anything that isn't alphanumeric is dropped, so
       // 'Seattle]', 'seattle/', '"Seattle"' and 'Mexico City' all resolve.
       const normCity = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -1254,14 +1254,14 @@
         const installWin = show.artist_install_time || show.install_time;
         if (installWin) { setText('checkInWindow', installWin); setText('checkInWindowMX', installWin); }
 
-        // Live painter install time — matches column in the Event Details bible.
+        // Live painter install time - matches column in the Event Details bible.
         const livePaint = show.live_painter_install_time
           || show.live_paint_start
           || show.live_painter_arrival
           || show.live_paint_arrival;
         if (livePaint) setText('livePaintStart', livePaint);
 
-        // Parking — column AC in the bible. Multiple possible JSON names.
+        // Parking - column AC in the bible. Multiple possible JSON names.
         const parking = show.parking_info
           || show.parking_notes
           || show.parking_details
@@ -1290,10 +1290,10 @@
             title="Map of ${show.venue || cityName} venue"></iframe>`;
         }
 
-        // ═══ Mexico City load-in & check-in — city-gated ═══
+        // ═══ Mexico City load-in & check-in - city-gated ═══
         if (isMexicoCity(show)) revealLoadIn(show);
 
-        // Hashtag personalization — replace [City] placeholders in the
+        // Hashtag personalization - replace [City] placeholders in the
         // Cheat Sheet's Hashtag Toolkit with the actual city, stripped of
         // spaces and punctuation so the hashtags stay valid.
         // "Los Angeles" -> "LosAngeles", "Washington DC" -> "WashingtonDC".
@@ -1323,7 +1323,7 @@
 
         // Only auto-pick the next upcoming show when NO city was asked for.
         // If a city WAS requested and didn't match, never fall through to a
-        // different city — that's how a Seattle vendor landed on the Mexico
+        // different city - that's how a Seattle vendor landed on the Mexico
         // City load-in instructions.
         if (!match && !wantedCity) {
           const now = new Date();
@@ -1338,7 +1338,7 @@
 
         if (!match && wantedCity) {
           const nd = document.getElementById('showNoData');
-          if (nd) nd.innerHTML = 'We couldn&rsquo;t find that city &mdash; the link may have been cut off or copied wrong. Use the link from your acceptance email, or email <a href="mailto:info@pancakesandbooze.com?subject=Artist%20Hub">info@pancakesandbooze.com</a>.';
+          if (nd) nd.innerHTML = 'We couldn&rsquo;t find that city. The link may have been cut off or copied wrong. Use the link from your acceptance email, or email <a href="mailto:info@pancakesandbooze.com?subject=Artist%20Hub">info@pancakesandbooze.com</a>.';
         }
       } catch (e) {
         renderShow(null);

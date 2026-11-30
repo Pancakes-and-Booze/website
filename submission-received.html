@@ -321,7 +321,7 @@
     }
   </style>
 
-  <!-- TERMLY CMP — must be first script -->
+  <!-- TERMLY CMP - must be first script -->
   <script type="text/javascript" src="https://app.termly.io/resource-blocker/49c7ca22-d374-44e5-90e8-60f59c33283e?autoBlock=on"></script>
 
   <!-- Google Consent Mode bridge -->
@@ -347,7 +347,7 @@
   <a href="#main" class="skip-link">Skip to content</a>
 
   <div class="announcement">
-    Application Received &mdash; You&rsquo;re one step closer
+    Application Received: You&rsquo;re one step closer
   </div>
 
   <nav>
@@ -380,17 +380,17 @@
           </svg>
         </div>
 
-        <!-- Submission type label — hidden until JS populates it -->
+        <!-- Submission type label - hidden until JS populates it -->
         <div class="confirm-type" id="confirmType" hidden>
           <span class="type-badge" id="typeText"></span>
         </div>
 
         <h1 class="confirm-title">Submission Received</h1>
 
-        <!-- City/event line — JS updates this; fallback is the generic copy -->
+        <!-- City/event line - JS updates this; fallback is the generic copy -->
         <p class="confirm-context" id="confirmContext">We&rsquo;ll be in touch soon.</p>
 
-        <!-- Application code — hidden until JS finds the param -->
+        <!-- Application code - hidden until JS finds the param -->
         <div class="confirm-code-block" id="confirmCodeBlock" hidden>
           <div class="code-eyebrow">Application Code</div>
           <div class="code-value" id="confirmCode"></div>
@@ -412,7 +412,7 @@
         </div>
         <div class="next-step">
           <span class="next-step-num">03</span>
-          <p class="next-step-text"><strong>Questions?</strong> Email <a href="mailto:info@pancakesandbooze.com">info@pancakesandbooze.com</a> and include your application code (if you have one) &mdash; we&rsquo;ll get back to you.</p>
+          <p class="next-step-text"><strong>Questions?</strong> Email <a href="mailto:info@pancakesandbooze.com">info@pancakesandbooze.com</a> and include your application code (if you have one) and we&rsquo;ll get back to you.</p>
         </div>
       </div>
 
@@ -476,12 +476,12 @@
       var contextEl = document.getElementById('confirmContext');
 
       if (city) {
-        contextEl.textContent = ‘We’ll be in touch about the ‘ + formatSlug(city) + ‘ show.’;
+        contextEl.textContent = 'We\u2019ll be in touch about the ' + formatSlug(city) + ' show.';
       } else if (event) {
-        // Slug convention: "pancakes-booze-brooklyn" — last segment is the city
-        var parts = event.split(‘-’);
+        // Slug convention: "pancakes-booze-brooklyn" - last segment is the city
+        var parts = event.split('-');
         var cityPart = parts[parts.length - 1];
-        contextEl.textContent = ‘We’ll be in touch about the ‘ + formatSlug(cityPart) + ‘ show.’;
+        contextEl.textContent = 'We\u2019ll be in touch about the ' + formatSlug(cityPart) + ' show.';
       }
       // If neither param is present, the fallback copy in the HTML stays.
 

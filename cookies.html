@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* Shared tokens — keep in sync with index.html */
+    /* Shared tokens - keep in sync with index.html */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
       --black: #0a0a0a;
@@ -165,13 +165,13 @@
     .legal-content span[style*="color: rgb(0, 58, 250)"] {
       color: var(--accent) !important;
     }
-    /* Strong / bold text — pop in white for emphasis */
+    /* Strong / bold text - pop in white for emphasis */
     .legal-content strong,
     .legal-content b {
       color: var(--white) !important;
       font-weight: 700 !important;
     }
-    /* Tables (Cookie Policy uses these heavily — list of cookies, etc.) */
+    /* Tables (Cookie Policy uses these heavily - list of cookies, etc.) */
     .legal-content table {
       width: 100%;
       border-collapse: collapse;
@@ -272,16 +272,16 @@
   </style>
 
   <!-- ════════════ TERMLY CMP ════════════
-       Termly Resource Blocker — MUST be the first <script> tag on the
+       Termly Resource Blocker - MUST be the first <script> tag on the
        page. autoBlock=on auto-blocks known trackers (Meta Pixel, GA via
        Zaraz, etc.) until the visitor grants consent via Termly's banner.
        Cloudflare Zaraz's built-in consent modal must be DISABLED in the
-       Zaraz dashboard — Zaraz fires tags only when this script signals
+       Zaraz dashboard - Zaraz fires tags only when this script signals
        consent via Google Consent Mode v2.
   ════════════ -->
   <script type="text/javascript" src="https://app.termly.io/resource-blocker/49c7ca22-d374-44e5-90e8-60f59c33283e?autoBlock=on"></script>
 
-  <!-- Google Consent Mode bridge — Termly → Zaraz/GA.
+  <!-- Google Consent Mode bridge - Termly -> Zaraz/GA.
        Sets default consent to "denied" per GDPR/CCPA, listens for the
        Termly consent change event, and pushes the result into gtag's
        dataLayer. Cloudflare Zaraz reads Google Consent Mode v2 state
@@ -316,7 +316,7 @@
 
 
   <div class="announcement">
-    Coming soon to your city &mdash; <a href="/#shows">See all upcoming shows</a>
+    Coming soon to your city: <a href="/#shows">See all upcoming shows</a>
   </div>
 
   <nav>

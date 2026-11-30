@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pancakes & Booze Art Show | The Stickest Art Show in North America</title>
-  <meta name="description" content="Where culture gets fed. The underground art show — free pancakes, real artists, vendors, live DJs, body paint. Support local artists while they're still alive. 500+ shows across 40+ cities.">
+  <meta name="description" content="Where culture gets fed. The underground art show: free pancakes, real artists, vendors, live DJs, body paint. Support local artists while they're still alive. 500+ shows across 40+ cities.">
   <meta name="theme-color" content="#ff2d7b">
 
   <!-- Favicons -->
@@ -21,7 +21,7 @@
   <meta property="og:site_name" content="Pancakes & Booze Art Show">
   <meta property="og:url" content="https://pancakesandbooze.com/">
   <meta property="og:title" content="Pancakes & Booze Art Show | The Wildest Art Show in North America">
-  <meta property="og:description" content="Where culture gets fed. The underground art show — free pancakes, real artists, vendors, live DJs, body paint. Support local artists while they're still alive. 500+ shows across 40+ cities.">
+  <meta property="og:description" content="Where culture gets fed. The underground art show: free pancakes, real artists, vendors, live DJs, body paint. Support local artists while they're still alive. 500+ shows across 40+ cities.">
   <meta property="og:image" content="https://www.pancakesandbooze.com/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pancakes & Booze Art Show | The Wildest Art Show in North America">
-  <meta name="twitter:description" content="Where culture gets fed. The underground art show — free pancakes, real artists, vendors, live DJs, body paint. Support local artists while they're still alive. 500+ shows across 40+ cities.">
+  <meta name="twitter:description" content="Where culture gets fed. The underground art show: free pancakes, real artists, vendors, live DJs, body paint. Support local artists while they're still alive. 500+ shows across 40+ cities.">
   <meta name="twitter:image" content="https://www.pancakesandbooze.com/images/og-image.jpg">
 
   <!-- Preload the hero image (LCP element) so it starts downloading
@@ -67,7 +67,7 @@
 
     html { scroll-behavior: smooth; font-size: 16px; }
 
-    /* Sticky nav is 72px tall — offset every anchored section/footer by a
+    /* Sticky nav is 72px tall - offset every anchored section/footer by a
        bit more so #about, #shows, #faq, #contact (on the footer), etc.
        don't land with their top row hidden behind the nav. */
     section[id], footer[id] { scroll-margin-top: 88px; }
@@ -246,7 +246,7 @@
       height: 100%;
       object-fit: cover;
       /* Default crop = center. Per-image overrides happen in the
-         responsive section below — we bias the mobile crop on the
+         responsive section below - we bias the mobile crop on the
          current hero image (crowd-energy.jpg) toward the left so the
          painter stays in frame instead of getting cropped out, leaving
          only the brush hand visible. */
@@ -590,12 +590,12 @@
     }
 
     /* ═══════════════════════════════════════════
-       SUPPORT LOCAL ART — scrolling marquee banner
+       SUPPORT LOCAL ART - scrolling marquee banner
        Sits between Upcoming Shows and Get Your Work on the Wall.
-       Pure CSS animation — no JS. The track holds two identical copies
+       Pure CSS animation - no JS. The track holds two identical copies
        of the content so the loop is seamless (when the first copy has
        fully translated off-screen, the second is exactly where the first
-       was, and the keyframes restart from 0 → no visible jump).
+       was, and the keyframes restart from 0 -> no visible jump).
        Pauses on hover so it doesn't fight the reader.
     ═══════════════════════════════════════════ */
     .marquee {
@@ -793,7 +793,7 @@
       line-height: 1;
     }
 
-    /* Rotator cross-fade — triggered by JS toggling .fading */
+    /* Rotator cross-fade - triggered by JS toggling .fading */
     .test-card > .test-text,
     .test-card > .test-author,
     .test-card > .test-handle {
@@ -833,7 +833,7 @@
       text-decoration: none;
     }
 
-    /* Testimonial nav arrows — static (no auto-rotate). Each click advances
+    /* Testimonial nav arrows - static (no auto-rotate). Each click advances
        the cursor by 1, so users can step through every testimonial.
        Hidden via JS when there are fewer testimonials than visible slots. */
     .test-controls {
@@ -907,7 +907,7 @@
        which .faq-group is visible. Inside a group, FAQ items are a stacked
        single-column accordion (no more two-column .faq-grid).
        Content can be hardcoded (current state) or fetched from /faq.json
-       (when n8n publishes the Bible's FAQ tab — see script at bottom).
+       (when n8n publishes the Bible's FAQ tab - see script at bottom).
     ═══════════════════════════════════════════ */
     .faq { background: var(--black); }
 
@@ -1133,7 +1133,7 @@
       color: var(--gray);
       font-size: 0.8rem;
       transition: color 0.2s;
-      /* 44x44 touch target per WCAG 2.5.5 — the Termly auto-generated
+      /* 44x44 touch target per WCAG 2.5.5 - the Termly auto-generated
          legal links are otherwise too small to reliably tap on mobile. */
       display: inline-flex;
       align-items: center;
@@ -1205,7 +1205,7 @@
       .hero-logo { max-width: 320px; }
       .hero-stats { gap: 24px; }
 
-      /* Mobile hero crop bias — show the painting (right side of
+      /* Mobile hero crop bias - show the painting (right side of
          crowd-energy.jpg) instead of the painter's face. The default
          center crop on a narrow viewport lands on the brush hand,
          which reads as a random body part. Biasing right keeps the
@@ -1259,7 +1259,7 @@
     }
 
     /* ═══════════════════════════════════════════════════════════════════
-       BRING P&B TO YOUR CITY — modal lead-capture popup
+       BRING P&B TO YOUR CITY - modal lead-capture popup
        ═══════════════════════════════════════════════════════════════════
        Triggered by the "Bring P&B To Your City" button in the Upcoming
        Shows header AND the "Bring P&B to your city" link in the empty
@@ -1434,16 +1434,16 @@
   </style>
 
   <!-- ════════════ TERMLY CMP ════════════
-       Termly Resource Blocker — MUST be the first <script> tag on the
+       Termly Resource Blocker - MUST be the first <script> tag on the
        page. autoBlock=on auto-blocks known trackers (Meta Pixel, GA via
        Zaraz, etc.) until the visitor grants consent via Termly's banner.
        Cloudflare Zaraz's built-in consent modal must be DISABLED in the
-       Zaraz dashboard — Zaraz fires tags only when this script signals
+       Zaraz dashboard - Zaraz fires tags only when this script signals
        consent via Google Consent Mode v2.
   ════════════ -->
   <script type="text/javascript" src="https://app.termly.io/resource-blocker/49c7ca22-d374-44e5-90e8-60f59c33283e?autoBlock=on"></script>
 
-  <!-- Google Consent Mode bridge — Termly → Zaraz/GA.
+  <!-- Google Consent Mode bridge - Termly -> Zaraz/GA.
        Sets default consent to "denied" per GDPR/CCPA, listens for the
        Termly consent change event, and pushes the result into gtag's
        dataLayer. Cloudflare Zaraz reads Google Consent Mode v2 state
@@ -1469,7 +1469,7 @@
   <!-- ════════════ TRACKING ════════════
        Meta Pixel base install. Fire PageView automatically on
        every page load. Meta's "Automatic Advanced Matching" is ON in
-       Events Manager — the pixel detects and hashes form fields
+       Events Manager - the pixel detects and hashes form fields
        client-side as users interact, so no manual data passing is
        required for the base case. Manual Advanced Matching for
        high-quality lead events (e.g., city-request form submissions)
@@ -1485,19 +1485,19 @@
   <!-- ════════════ ANNOUNCEMENT BAR ════════════
        Top marquee of active show dates. JS at the bottom of the page reads
        shows.json, filters live=true + future, replaces the fallback below
-       with a scrolling marquee of "City — Mon DD" links. If shows.json
+       with a scrolling marquee of "City - Mon DD" links. If shows.json
        returns zero live shows OR the fetch fails, the static fallback
        remains visible. -->
   <div class="announcement" id="announcement">
     <div class="announcement-fallback" id="announcementFallback">
-      Coming soon to your city &mdash; <a href="#shows">See all upcoming shows</a>
+      Coming soon to your city: <a href="#shows">See all upcoming shows</a>
     </div>
   </div>
 
   <!-- ════════════ NAVIGATION ════════════ -->
   <nav>
     <div class="nav-inner">
-      <a href="/" class="nav-logo" aria-label="Pancakes and Booze — Home">
+      <a href="/" class="nav-logo" aria-label="Pancakes and Booze Home">
         <img src="logo.png" alt="Pancakes & Booze" width="40" height="40">
       </a>
       <ul class="nav-links">
@@ -1533,7 +1533,7 @@
       <img src="hero-logo.png" alt="Pancakes & Booze" class="hero-logo" width="600" height="600">
       <p class="hero-tagline">UNDERGROUND ART SHOW</p>
       <!-- Hero sub: direct copy from Justin (2026-04-24 v2.2 pass). Do not
-           paraphrase. The "Still Alive" mission now closes the hero — it's
+           paraphrase. The "Still Alive" mission now closes the hero - it's
            the center of gravity, so it leads with the brand from the jump. -->
       <p class="hero-sub">
         A one-night takeover of local creators building what&rsquo;s next.
@@ -1639,9 +1639,9 @@
 
   <!-- ════════════ GALLERY STRIP ════════════ -->
   <section class="gallery-strip">
-    <!-- Gallery strip — 12 event-vibe images, anti-clump shuffled (no two
+    <!-- Gallery strip - 12 event-vibe images, anti-clump shuffled (no two
          adjacent slots from the same content category, including the loop
-         wrap from #12 back to #1). Both halves are IDENTICAL — required for
+         wrap from #12 back to #1). Both halves are IDENTICAL - required for
          the seamless CSS marquee loop (the animation translates -50% then
          snaps back to 0; that snap is invisible only when start === middle).
          When swapping images: keep the same filename to avoid editing here,
@@ -1696,8 +1696,8 @@
     </div>
   </section>
 
-  <!-- ════════════ SUPPORT LOCAL ART — marquee ════════════
-       Scrolling banner that bridges Upcoming Shows → Exhibit CTA. The track
+  <!-- ════════════ SUPPORT LOCAL ART - marquee ════════════
+       Scrolling banner that bridges Upcoming Shows -> Exhibit CTA. The track
        holds TWO identical groups so the keyframe (-50% translate) loops
        seamlessly. If you add/remove a star or word, both groups must match.
   ════════════ -->
@@ -1740,10 +1740,10 @@
             and a room full of people who actually give a damn.
           </p>
           <ul class="exhibit-perks">
-            <li><span class="check">&#10003;</span> Transparent Pricing &mdash; No Hidden Fees.</li>
-            <li><span class="check">&#10003;</span> Zero Commissions &mdash; Keep Every Cent You Make.</li>
-            <li><span class="check">&#10003;</span> Direct Sales &mdash; No Middlemen, Just You and Your Buyer.</li>
-            <li><span class="check">&#10003;</span> Makers Welcome &mdash; Jewelry, Prints, Ceramics, Oddities, Etc.</li>
+            <li><span class="check">&#10003;</span> Transparent Pricing. No Hidden Fees.</li>
+            <li><span class="check">&#10003;</span> Zero Commissions. Keep Every Cent You Make.</li>
+            <li><span class="check">&#10003;</span> Direct Sales. No Middlemen, Just You and Your Buyer.</li>
+            <li><span class="check">&#10003;</span> Makers Welcome: Jewelry, Prints, Ceramics, Oddities, Etc.</li>
             <li><span class="check">&#10003;</span> Live Painting Spots Available.</li>
           </ul>
           <a href="#shows" class="btn btn-primary">Claim Your Space</a>
@@ -1767,7 +1767,7 @@
         <h2 class="section-title">A High-Energy Collision.</h2>
         <p class="section-desc" style="margin: 0 auto;">
           It&rsquo;s the overlap of raw art, hot griddles, and underground
-          culture that shouldn&rsquo;t work&mdash;but absolutely does.
+          culture that shouldn&rsquo;t work, but absolutely does.
         </p>
       </div>
       <div class="exp-grid">
@@ -1905,7 +1905,7 @@
        at request time, the script at the bottom of this file overrides every
        group with the data from the Bible's FAQ tab (Live / Section / Question
        / Answer). The two stay in shape so n8n can swap content without code
-       changes — just toggle Live, edit text in the sheet, and re-publish.
+       changes - just toggle Live, edit text in the sheet, and re-publish.
   ════════════ -->
   <section class="faq" id="faq">
     <div class="container">
@@ -1928,7 +1928,7 @@
             <button class="faq-question">How do I exhibit my art?</button>
             <div class="faq-answer"><div class="faq-answer-inner">
               <p>First decide whether your work fits the <strong>Artist</strong> (wall pieces) or <strong>Vendor</strong> (table) category. Then submit the application.</p>
-              <p>There's no cost to apply. We just need basic info and a link where we can see examples of your work &mdash; site, Instagram, TikTok, Google Drive, whatever you've got.</p>
+              <p>There's no cost to apply. We just need basic info and a link where we can see examples of your work: site, Instagram, TikTok, Google Drive, whatever you've got.</p>
               <p>No link? Email photos to <a href="mailto:info@pancakesandbooze.com">info@pancakesandbooze.com</a>.</p>
             </div></div>
           </div>
@@ -1942,14 +1942,14 @@
                 <li><strong>Vendors:</strong> goods that need a table (jewelry, clothing, sculpture).</li>
               </ul>
               <p><strong>Not allowed:</strong> selling prints from tables if they exceed 8&times;10 in. Anything bigger goes on the wall (as an artist) or in a small box on the floor under your work.</p>
-              <p>Got both kinds of work? Submit both applications &mdash; each has its own fee and load-in schedule.</p>
+              <p>Got both kinds of work? Submit both applications. Each has its own fee and load-in schedule.</p>
             </div></div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question">How much does it cost to exhibit as an artist?</button>
             <div class="faq-answer"><div class="faq-answer-inner">
-              <p>One flat hanging fee per piece, paid at registration. Pricing varies by city &mdash; see the <a href="/price-chart">full price chart</a>.</p>
+              <p>One flat hanging fee per piece, paid at registration. Pricing varies by city. See the <a href="/price-chart">full price chart</a>.</p>
               <p><strong>WE TAKE NO COMMISSION.</strong> Once you've covered your hanging fees, you keep <strong>100% of every sale</strong>.</p>
             </div></div>
           </div>
@@ -1988,14 +1988,14 @@
           <div class="faq-item">
             <button class="faq-question">Can I sell prints and small items?</button>
             <div class="faq-answer"><div class="faq-answer-inner">
-              <p>Yes &mdash; place prints, stickers, pins, and small items in bins on the floor beneath your displayed work. No tables in the gallery area though &mdash; those are reserved for vendors.</p>
+              <p>Yes! Place prints, stickers, pins, and small items in bins on the floor beneath your displayed work. No tables in the gallery area, though. Those are reserved for vendors.</p>
             </div></div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question">When do I set up and take down?</button>
             <div class="faq-answer"><div class="faq-answer-inner">
-              <p>Installation is typically day-of between 1&ndash;5 PM. Artwork must be removed immediately after the show ends &mdash; no exceptions. Exact times come in your pre-event email.</p>
+              <p>Installation is typically day-of between 1-5 PM. Artwork must be removed immediately after the show ends. No exceptions. Exact times come in your pre-event email.</p>
             </div></div>
           </div>
 
@@ -2009,7 +2009,7 @@
           <div class="faq-item">
             <button class="faq-question">Do exhibiting artists get free entry?</button>
             <div class="faq-answer"><div class="faq-answer-inner">
-              <p>Yes &mdash; you're on the guest list. Everyone else (including assistants) pays the cover. We offer discounted pre-sale tickets up to a week before, so tell your crew to grab those.</p>
+              <p>Yes, you're on the guest list. Everyone else (including assistants) pays the cover. We offer discounted pre-sale tickets up to a week before, so tell your crew to grab those.</p>
             </div></div>
           </div>
 
@@ -2023,14 +2023,14 @@
             <div class="faq-answer"><div class="faq-answer-inner">
               <p>If you sell goods from a table (jewelry, clothing, sculpture, candles, etc.), submit the application and select "Vendor."</p>
               <p>No cost to apply. Just basic info and a link to what you plan to sell.</p>
-              <p>If you're hanging on the wall (canvases, photography, prints), <strong>this isn't for you</strong> &mdash; check the Artists tab.</p>
+              <p>If you're hanging on the wall (canvases, photography, prints), <strong>this isn't for you</strong>. Check the Artists tab.</p>
             </div></div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question">How much does it cost to vendor?</button>
             <div class="faq-answer"><div class="faq-answer-inner">
-              <p>Vendor fees vary by city &mdash; typically <strong>$75&ndash;$150</strong>. See the <a href="/price-chart">full price chart</a> for your market.</p>
+              <p>Vendor fees vary by city, typically <strong>$75-$150</strong>. See the <a href="/price-chart">full price chart</a> for your market.</p>
               <p>Submit your application and we'll send the full info.</p>
             </div></div>
           </div>
@@ -2038,7 +2038,7 @@
           <div class="faq-item">
             <button class="faq-question">How do I pay to reserve my space?</button>
             <div class="faq-answer"><div class="faq-answer-inner">
-              <p>Once accepted, we send you a payment link. <strong>Payment is due as soon as the link arrives</strong> &mdash; wait too long and you risk losing your spot.</p>
+              <p>Once accepted, we send you a payment link. <strong>Payment is due as soon as the link arrives</strong>. Wait too long and you risk losing your spot.</p>
               <p>Vendor spots are limited and in demand, so <strong>WE DO NOT HOLD SPACES until payment is received</strong>.</p>
             </div></div>
           </div>
@@ -2071,7 +2071,7 @@
             <button class="faq-question">When's the deadline?</button>
             <div class="faq-answer"><div class="faq-answer-inner">
               <p>No fixed deadline. <strong>We accept applications until vendor spots are gone.</strong></p>
-              <p>Vendor spots fill fast &mdash; they're limited and in demand. Sooner is better.</p>
+              <p>Vendor spots fill fast. They're limited and in demand. Sooner is better.</p>
             </div></div>
           </div>
 
@@ -2100,7 +2100,7 @@
           <div class="faq-item">
             <button class="faq-question">Do I need to bring my own gear?</button>
             <div class="faq-answer"><div class="faq-answer-inner">
-              <p>Yes &mdash; bring an <strong>easel, a chair, and a drop cloth</strong>. We'll give you a corner of the gallery to work from.</p>
+              <p>Yes! Bring an <strong>easel, a chair, and a drop cloth</strong>. We'll give you a corner of the gallery to work from.</p>
               <p>If you're body painting, your model gets in free.</p>
             </div></div>
           </div>
@@ -2117,7 +2117,7 @@
       <h2 class="section-title fade-up">Always Fresh.<br>Never Stale.</h2>
       <p class="section-desc fade-up">
         One night. Real art. No gatekeepers. A room that&rsquo;s actually
-        alive&mdash;where culture catches fire.
+        alive, where culture catches fire.
       </p>
       <p class="section-desc fade-up" style="margin-top: 0.5em; font-style: italic;">
         Step in to stand out.
@@ -2208,7 +2208,7 @@
     //
     // The footer carries id="contact" (legacy /contact redirects land on
     // /#contact). Native hash scrolling tries to bring the footer's TOP to
-    // the top of the viewport — but on tall viewports the footer isn't
+    // the top of the viewport - but on tall viewports the footer isn't
     // tall enough for that to be reachable, so the browser stops at the
     // bottom of the document and the user sees the FAQ section with a
     // sliver of footer below it. This handler skips that heuristic and
@@ -2229,7 +2229,7 @@
       if (mm && mm.classList.contains('active')) toggleMenu();
       scrollToContact();
     });
-    // Handle direct landings via /contact → /#contact (Cloudflare redirect).
+    // Handle direct landings via /contact -> /#contact (Cloudflare redirect).
     function handleContactHash() {
       if (window.location.hash === '#contact') {
         // Defer one frame so layout has settled (fonts, lazy images).
@@ -2241,9 +2241,9 @@
 
     // ════════════ FAQ ════════════
     // Two layers:
-    //   1. Tab switching (Artists / Vendors / Live Painting) — swap which
+    //   1. Tab switching (Artists / Vendors / Live Painting) - swap which
     //      .faq-group is .active, close any open accordion item.
-    //   2. Accordion within a tab — single-open behavior, smooth max-height.
+    //   2. Accordion within a tab - single-open behavior, smooth max-height.
     // The bindFaqInteractions() function is called once at page load (for
     // the hardcoded fallback content) and again after /faq.json hydration
     // re-renders the groups, so events stay attached to the new buttons.
@@ -2298,10 +2298,10 @@
     //       { "live": true, "section": "Vendors",       "question": "...", "answer": "<p>...</p>" },
     //       { "live": true, "section": "Live Painting", "question": "...", "answer": "<p>...</p>" }
     //   ] }
-    // Section maps:  Artists → artists, Vendors → vendors, Live Painting → livepaint.
+    // Section maps:  Artists -> artists, Vendors -> vendors, Live Painting -> livepaint.
     // Order in the sheet drives display order. Rows with live=false are skipped.
     // If the fetch fails (404, offline, JSON malformed), the hardcoded HTML
-    // above remains visible — failsafe.
+    // above remains visible - failsafe.
     (async () => {
       try {
         const r = await fetch('/faq.json', { cache: 'no-store' });
@@ -2326,7 +2326,7 @@
         items.forEach(it => {
           const key = sectionToGroup[String(it.section || '').trim().toLowerCase()];
           if (!key) return;
-          // Answer comes from the sheet — wrap in <p> only if it doesn't
+          // Answer comes from the sheet - wrap in <p> only if it doesn't
           // already start with a block-level tag (so writers can paste
           // either plain text or HTML and have both render correctly).
           const ans = /^<(p|ul|ol|div|h\d)/i.test(String(it.answer).trim())
@@ -2352,7 +2352,7 @@
         // Re-bind because we replaced the DOM nodes
         bindFaqInteractions();
       } catch (e) {
-        // /faq.json not deployed yet, or network blocked — fallback stays.
+        // /faq.json not deployed yet, or network blocked - fallback stays.
       }
     })();
 
@@ -2377,10 +2377,10 @@
     // Add more testimonials to this array and the cards auto-rotate every 7s.
     // Keep each `text` short enough to read in ~5 seconds (~40 words max).
     //
-    //   text    — the quote (no quotation marks — CSS adds the stylized one)
-    //   author  — speaker's full name (real attribution required, no fakes)
-    //   handle  — social handle / URL display text shown under the name
-    //   url     — optional link target for the handle. If present, handle
+    //   text - the quote (no quotation marks - CSS adds the stylized one)
+    //   author - speaker's full name (real attribution required, no fakes)
+    //   handle - social handle / URL display text shown under the name
+    //   url - optional link target for the handle. If present, handle
     //             renders as a clickable link opening in a new tab.
     //
     // With 3 entries = static display (no rotation). With 4+ entries = rotates.
@@ -2392,13 +2392,13 @@
         url: "https://www.instagram.com/eddyleeart/"
       },
       {
-        text: "I'm so glad I came across Pancakes & Booze. Each time I'm impressed with how many people these events attract — it often leads to artwork sales and incredible, meaningful networking.",
+        text: "I'm so glad I came across Pancakes & Booze. Each time I'm impressed with how many people these events attract. It often leads to artwork sales and incredible, meaningful networking.",
         author: "Pierrick Senelaer",
         handle: "pierrick-senelaer.com",
         url: "https://www.pierrick-senelaer.com/"
       },
       {
-        text: "Pancakes & Booze holds a special place for me — it was the first event where I sold not just one, but four pieces. Perfect for new artists testing the waters.",
+        text: "Pancakes & Booze holds a special place for me. It was the first event where I sold not just one, but four pieces. Perfect for new artists testing the waters.",
         author: "Paul Michale Montelongo",
         handle: "@urksdesign",
         url: "https://www.instagram.com/urksdesign/"
@@ -2410,7 +2410,7 @@
         url: "https://www.instagram.com/jessejfr/"
       },
       {
-        text: "Everyone there was so talented! I learned so much about myself and my view on my craft. If you've never gone to a Pancakes & Booze Art Show, trust me — you won't regret it.",
+        text: "Everyone there was so talented! I learned so much about myself and my view on my craft. If you've never gone to a Pancakes & Booze Art Show, trust me, you won't regret it.",
         author: "Nailah Carew",
         handle: "@afrotheartbabe",
         url: "https://www.instagram.com/afrotheartbabe/"
@@ -2434,7 +2434,7 @@
 
           // Render handle as a clickable link when a url is provided.
           // Build via DOM (createElement + textContent) instead of innerHTML
-          // so untrusted text in handle/url could never inject markup \u2014
+          // so untrusted text in handle/url could never inject markup -
           // overkill for our hardcoded data, but cheap insurance.
           const handleEl = slot.querySelector('.test-handle');
           handleEl.innerHTML = '';
@@ -2468,7 +2468,7 @@
       // (not by SLOT_COUNT) so a user clicking "next" sees ONE new quote
       // appear on the right, with the others sliding over conceptually.
       // With 5 testimonials and 3 slots, that means 5 distinct cursor
-      // positions: 0,1,2 \u2192 1,2,3 \u2192 2,3,4 \u2192 3,4,0 \u2192 4,0,1 \u2192 loops back.
+      // positions: 0,1,2 -> 1,2,3 -> 2,3,4 -> 3,4,0 -> 4,0,1 -> loops back.
       function advance(direction) {
         slots.forEach(s => s.classList.add('fading'));
         setTimeout(() => {
@@ -2493,7 +2493,7 @@
       });
     });
 
-    // ════════════ UPCOMING SHOWS — fetched from /shows.json ════════════
+    // ════════════ UPCOMING SHOWS - fetched from /shows.json ════════════
     // Data source is generated by the n8n workflow on a 15-min cron from the
     // P&B Google Sheet. Filters to live=true + future dates, sorts by date asc.
     (function renderUpcomingShows() {
@@ -2501,7 +2501,7 @@
       const emptyEl = document.getElementById('shows-empty');
       if (!listEl) return;
 
-      // "today" in local time, midnight — compare against show.date_iso (YYYY-MM-DD)
+      // "today" in local time, midnight - compare against show.date_iso (YYYY-MM-DD)
       const today = new Date();
       const todayIso = today.getFullYear() + '-' +
         String(today.getMonth() + 1).padStart(2, '0') + '-' +
@@ -2521,12 +2521,12 @@
           }
 
           listEl.innerHTML = upcoming.map(s => {
-            // Drop the end time — "8p - Midnight" → "8p"
-            const startTime = s.event_time ? s.event_time.split(/\s*[-–]\s*/)[0].trim() : null;
+            // Drop the end time - "8p - Midnight" -> "8p"
+            const startTime = s.event_time ? s.event_time.split(/\s*[-\u2013\u2014]\s*/)[0].trim() : null;
             const venueLine = [s.venue, startTime].filter(Boolean).join(' &middot; ');
-            // Click anywhere on the card body → city page (e.g. /seattle)
-            // Tickets button → ticket_link (new tab)
-            // Exhibit button → apply_link if populated, else /submit fallback
+            // Click anywhere on the card body -> city page (e.g. /seattle)
+            // Tickets button -> ticket_link (new tab)
+            // Exhibit button -> apply_link if populated, else /submit fallback
             const cityUrl = s.slug ? `/${escapeAttr(s.slug)}` : '#';
             const exhibitUrl = s.apply_link ? escapeAttr(s.apply_link) : '/submit';
             const ticketsBtn = s.ticket_link
@@ -2549,7 +2549,7 @@
               </div>`;
           }).join('');
 
-          // Click anywhere on card (except on an anchor/button) → go to /{slug}
+          // Click anywhere on card (except on an anchor/button) -> go to /{slug}
           // Also: Enter/Space on focused card for keyboard users
           listEl.addEventListener('click', (e) => {
             if (e.target.closest('a, button')) return; // let inner links handle themselves
@@ -2580,9 +2580,9 @@
       function escapeAttr(s) { return escapeHtml(s); }
     })();
 
-    // ════════════ TOP MARQUEE — active show dates ════════════
+    // ════════════ TOP MARQUEE - active show dates ════════════
     // Reads shows.json, filters live + future, renders as a scrolling
-    // marquee of "City — Mon DD" where each entry links to /city. If zero
+    // marquee of "City - Mon DD" where each entry links to /city. If zero
     // live shows OR fetch fails, the static fallback ("Coming soon to
     // your city") inside #announcementFallback stays visible.
     //
@@ -2616,9 +2616,9 @@
             '"': '&quot;', "'": '&#39;'
           })[c]);
 
-          const sep = '<span class="announcement-sep">&middot;</span>';
+          const sep = '';
 
-          // "Atlanta — Jan 25" linked to /atlanta
+          // "Atlanta - Jan 25" linked to /atlanta
           const itemsWithSep = upcoming.map(s => {
             const city = esc(s.city || '');
             const monthShort = esc(s.date_month_short || '');
@@ -2628,7 +2628,7 @@
               : '';
             const slug = esc(s.slug || '');
             const href = slug ? '/' + slug : '#shows';
-            const label = city + (dateText ? ' &mdash; ' + dateText : '');
+            const label = city + (dateText ? ': ' + dateText : '');
             return '<a href="' + href + '">' + label + '</a>' + sep;
           }).join('');
 
@@ -2641,7 +2641,7 @@
     })();
   </script>
 
-  <!-- ════════════ BRING P&B TO YOUR CITY — MODAL ════════════
+  <!-- ════════════ BRING P&B TO YOUR CITY - MODAL ════════════
        Triggered by any element with data-open-city-modal. Submits to
        LEADS_ENDPOINT with lead_type="city_request". Keep the markup
        outside the shows section so z-index / overlay behavior stays clean. -->
@@ -2698,7 +2698,7 @@
         if (previouslyFocused && previouslyFocused.focus) previouslyFocused.focus();
       }
 
-      // Open triggers — any element with data-open-city-modal
+      // Open triggers - any element with data-open-city-modal
       document.querySelectorAll('[data-open-city-modal]').forEach(el => {
         el.addEventListener('click', (e) => {
           e.preventDefault();
@@ -2706,7 +2706,7 @@
         });
       });
 
-      // Close triggers — X button, clicking overlay outside the card, Esc key
+      // Close triggers - X button, clicking overlay outside the card, Esc key
       document.querySelectorAll('[data-close-city-modal]').forEach(el => {
         el.addEventListener('click', closeModal);
       });
@@ -2743,7 +2743,7 @@
         btn.textContent = 'Sending…';
 
         try {
-          // Same no-cors + text/plain trick as city.html — avoids the CORS
+          // Same no-cors + text/plain trick as city.html - avoids the CORS
           // preflight that Apps Script Web Apps can't respond to.
           await fetch(LEADS_ENDPOINT, {
             method: 'POST',
@@ -2752,12 +2752,12 @@
             body: JSON.stringify(payload)
           });
           msg.className = 'city-modal-msg success';
-          msg.textContent = `Thanks ${payload.first_name} — we'll be in touch about ${payload.city}.`;
+          msg.textContent = `Thanks ${payload.first_name}! We'll be in touch about ${payload.city}.`;
 
           // Fire Lead conversions via Zaraz (routes to Meta CAPI server-side)
           // and GA4. em/fn/ln are passed as event properties so Zaraz can
           // apply Advanced Matching without client-side hashing. Wrapped in
-          // try/catch — a tracking failure must never break the form
+          // try/catch - a tracking failure must never break the form
           // success UX.
           try {
             if (typeof zaraz === 'object' && typeof zaraz.track === 'function') {

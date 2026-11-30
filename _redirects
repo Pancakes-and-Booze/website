@@ -1,4 +1,4 @@
-# Pancakes & Booze — host routing (Cloudflare Pages syntax)
+# Pancakes & Booze - host routing (Cloudflare Pages syntax)
 #
 # Host processes this file at deploy time. Rules evaluate top-to-bottom; the
 # FIRST matching rule wins. Put specific rules BEFORE catchalls.
@@ -21,13 +21,13 @@
 #
 # 2. Cloudflare Pages auto-301-redirects `.html` URL paths to the extensionless
 #    version ("pretty URLs", not disableable on the free tier). If we rewrite
-#    /austin → /city.html, Pages 301s to /city, which would re-match any
-#    catch-all → infinite loop. Dropping .html from the rewrite destination
-#    (just `/city`) sidesteps this — Pages still finds city.html via the
+#    /austin -> /city.html, Pages 301s to /city, which would re-match any
+#    catch-all -> infinite loop. Dropping .html from the rewrite destination
+#    (just `/city`) sidesteps this - Pages still finds city.html via the
 #    pretty-URL resolution in the OTHER direction.
 #
 # 3. Cloudflare Pages applies only the FIRST 100 rules in this file and
-#    SILENTLY DROPS the rest — no deploy error, no warning. Rules past #100
+#    SILENTLY DROPS the rest - no deploy error, no warning. Rules past #100
 #    just never match, so the request falls through to the homepage. This
 #    bit us when /toronto (and 11 other cities at the bottom of Section 12)
 #    started serving the homepage. Keep the ACTIVE, ticket-selling cities in
@@ -37,7 +37,7 @@
 #      grep -vcE '^[[:space:]]*#|^[[:space:]]*$' _redirects
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 1 — Specific /tickets/<slug> overrides (MUST come before catchall)
+# SECTION 1 - Specific /tickets/<slug> overrides (MUST come before catchall)
 # Old Squarespace URLs with slugs that don't map 1:1 to our new city pages.
 # ════════════════════════════════════════════════════════════════════════
 /tickets/atlanta-ga                   /atlanta       301
@@ -49,17 +49,17 @@
 /tickets/mexicocity                   /mexicocity    301
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 2 — /tickets/* catch-all (all other old ticket URLs)
+# SECTION 2 - /tickets/* catch-all (all other old ticket URLs)
 # Old emails, ads, and DMs link to /tickets/<city>. The "Get Tickets" button
 # now lives on the city page itself, so we permanently redirect to /<city>.
 # ════════════════════════════════════════════════════════════════════════
 /tickets/*    /:splat    301
 
-# Parent /tickets page (no slug) — drop into the homepage shows section
+# Parent /tickets page (no slug) - drop into the homepage shows section
 /tickets      /#shows    301
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 3 — Other legacy redirects from Squarespace
+# SECTION 3 - Other legacy redirects from Squarespace
 # ════════════════════════════════════════════════════════════════════════
 /tix                /#shows   301
 /venuedec           /         301
@@ -68,7 +68,7 @@
 /bangkok-tickets    /bangkok  301
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 4 — Parking & load-in pages (REMOVED 2026-06-22)
+# SECTION 4 - Parking & load-in pages (REMOVED 2026-06-22)
 # Old Squarespace per-venue parking/load-in pages (/austin-parking,
 # /atl-parking, /atlanta-load-in, /brooklyn-parking, /chicago-parking,
 # /dallas-parking, /denver-parking, /denver-load-in, /raleigh-parking,
@@ -78,17 +78,17 @@
 # ════════════════════════════════════════════════════════════════════════
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 5 — Mexico City bilingual routing
-# /mexicocity        → mexicocity.html (Spanish default, served by Pages clean URL)
-# /mexicocity/en     → mexicocity-en (English mirror, rewrite — URL stays clean)
-# /mexicocity/*      → catch-all back to /mexicocity (legacy Squarespace subpaths)
+# SECTION 5 - Mexico City bilingual routing
+# /mexicocity        -> mexicocity.html (Spanish default, served by Pages clean URL)
+# /mexicocity/en     -> mexicocity-en (English mirror, rewrite - URL stays clean)
+# /mexicocity/*      -> catch-all back to /mexicocity (legacy Squarespace subpaths)
 #
 # IMPORTANT: destination is /mexicocity-en (NO .html extension) per the
-# Cloudflare Pages gotcha at the top of this file — including .html in the
+# Cloudflare Pages gotcha at the top of this file - including .html in the
 # destination triggers Pages' auto-301 to the extensionless version, which
 # bounces the user out of the rewrite (URL flips from /mexicocity/en to
 # /mexicocity-en, EN nav button appears broken). Pages still resolves
-# /mexicocity-en → mexicocity-en.html via pretty-URL lookup, so the actual
+# /mexicocity-en -> mexicocity-en.html via pretty-URL lookup, so the actual
 # file is served either way.
 #
 # Order matters: /en rule MUST sit above the catch-all.
@@ -97,7 +97,7 @@
 /mexicocity/*   /mexicocity     301
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 6 — Core marketing pages → homepage anchors
+# SECTION 6 - Core marketing pages -> homepage anchors
 # Squarespace had standalone pages for these. On the new site, they live
 # as sections on the homepage; redirect into the anchor.
 # ════════════════════════════════════════════════════════════════════════
@@ -107,41 +107,41 @@
 /faq          /#faq             301
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 7 — Artist/vendor & pricing pages (launch-blocker placeholders)
+# SECTION 7 - Artist/vendor & pricing pages (launch-blocker placeholders)
 # These Squarespace pages haven't been rebuilt yet. Interim redirects keep
 # old inbound links from 404ing. Update these when the new pages ship.
 # ════════════════════════════════════════════════════════════════════════
 /submit        /#exhibit    301
-# /price-chart now ships as a real page (price-chart.html) — redirect removed 2026-04-25
+# /price-chart now ships as a real page (price-chart.html) - redirect removed 2026-04-25
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 8 — Store / commerce pages
-# /store was the Squarespace commerce shim — roll into shows section.
+# SECTION 8 - Store / commerce pages
+# /store was the Squarespace commerce shim - roll into shows section.
 # ════════════════════════════════════════════════════════════════════════
 /store          /#shows   301
 /store/tickets  /#shows   301
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 9 — Legacy / dead pages
+# SECTION 9 - Legacy / dead pages
 # Old marketing experiments, COVID era, internal test pages, etc.
-# Collapse to homepage — no direct equivalent on the new site.
+# Collapse to homepage - no direct equivalent on the new site.
 #
 # Removed 2026-04-24 (will return 404 from Cloudflare):
-#   /howtovideos   — being rebuilt as the Artist Hub; do NOT redirect
-#   /install-1     — duplicate of /install, never should have existed
-#   /voxxy-test    — internal test page
-#   /covid-19      — pandemic-era notice, no longer relevant
+#   /howtovideos - being rebuilt as the Artist Hub; do NOT redirect
+#   /install-1 - duplicate of /install, never should have existed
+#   /voxxy-test - internal test page
+#   /covid-19 - pandemic-era notice, no longer relevant
 #
 # Kept:
-#   /install       — old install/load-in page; URL stays alive on /
-#   /zombiefashionshow, /payment-example — leftover marketing surfaces
+#   /install - old install/load-in page; URL stays alive on /
+#   /zombiefashionshow, /payment-example - leftover marketing surfaces
 # ════════════════════════════════════════════════════════════════════════
 /zombiefashionshow  /   301
 /install            /   301
 /payment-example    /   301
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 10 — 404 Recovery — old URLs from previous site
+# SECTION 10 - 404 Recovery - old URLs from previous site
 # ════════════════════════════════════════════════════════════════════════
 /shows                          /#shows                         301
 /los-angeles/                   /losangeles                     301
@@ -153,9 +153,9 @@
 /discount*                      /                               301
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 11 — Legacy subpages and trailing slash cleanup
+# SECTION 11 - Legacy subpages and trailing slash cleanup
 # ════════════════════════════════════════════════════════════════════════
-# (Dead /mexicocity/<subpage>/ rules removed 2026-06-22 — already covered by
+# (Dead /mexicocity/<subpage>/ rules removed 2026-06-22 - already covered by
 #  the /mexicocity/* catch-all in Section 5. Likewise /tickets/dallas was
 #  already covered by /tickets/* in Section 2. /parking removed with Section 4.)
 /honolulu/                         /honolulu                       301
@@ -166,17 +166,17 @@
 /zombiefashionshow/                /                               301
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 11B — Artist/Vendor apply links (campaign UTM shortcuts)
+# SECTION 11B - Artist/Vendor apply links (campaign UTM shortcuts)
 # Short URLs for Meta DM templates and other character-limited surfaces.
-# Use 302 (temporary) — these change per campaign.
-# Format: /<city>/apply → shows.pancakesandbooze.com/shows/<city>?utm_...
+# Use 302 (temporary) - these change per campaign.
+# Format: /<city>/apply -> shows.pancakesandbooze.com/shows/<city>?utm_...
 # REMOVE a rule when the campaign ends to stay under the 100-rule cap.
 # ════════════════════════════════════════════════════════════════════════
 /nashville/apply    https://shows.pancakesandbooze.com/shows/nashville?utm_source=facebook&utm_medium=paid&utm_campaign=nashville-artist-2026&utm_content=dm-response    302
 /okc/apply          https://shows.pancakesandbooze.com/shows/oklahoma-city?utm_source=facebook&utm_medium=paid&utm_campaign=okc-artist-2026&utm_content=dm-response                302
 
 # ════════════════════════════════════════════════════════════════════════
-# SECTION 12 — Per-city page rewrites (rewrites to /city, which reads the
+# SECTION 12 - Per-city page rewrites (rewrites to /city, which reads the
 # slug from window.location.pathname and fetches shows.json).
 #
 # ADDING A NEW CITY: add a line here AND a row to the Shows sheet.
@@ -203,7 +203,7 @@
 /losangeles     /city  200
 /memphis        /city  200
 # /mexicocity served directly by Cloudflare Pages clean URL (mexicocity.html).
-# Do NOT route to /city — MX has its own dedicated bilingual page.
+# Do NOT route to /city - MX has its own dedicated bilingual page.
 /miami          /city  200
 /milwaukee      /city  200
 /minneapolis    /city  200
@@ -230,7 +230,7 @@
 /vancouver      /city  200
 /washingtondc   /city  200
 
-# ─── Lower-priority / dormant cities — PARKED LAST ON PURPOSE ────────────
+# ─── Lower-priority / dormant cities - PARKED LAST ON PURPOSE ────────────
 # Cloudflare Pages only applies the first 100 rules (gotcha #3 at top). If
 # the rule count ever creeps back toward that cap, the cities at the very
 # bottom are the first to silently fall off and start serving the homepage.
