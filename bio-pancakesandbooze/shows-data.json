@@ -53,6 +53,19 @@
       "vendor_link": "https://www.voxxypresents.com/events/el-pancakes-booze-art-show-mexico-city/apply/591"
     },
     {
+      "slug": "detroit",
+      "city": "Detroit",
+      "state": "MI",
+      "venue": "Tangent Gallery",
+      "month": "Feb",
+      "day": "13",
+      "doors": "7PM",
+      "presale_price": "17",
+      "ticket_link": "https://pancakesandbooze-detroit-2-13-27.eventbrite.com/?aff=PBWebsite",
+      "artist_link": "https://www.voxxypresents.com/events/the-detroit-pancakes-booze-art-show/apply/600",
+      "vendor_link": "https://www.voxxypresents.com/events/the-detroit-pancakes-booze-art-show/apply/599"
+    },
+    {
       "slug": "washingtondc",
       "city": "Washington DC",
       "state": "DC",
