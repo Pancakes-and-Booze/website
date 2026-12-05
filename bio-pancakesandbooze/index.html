@@ -78,12 +78,47 @@
     .left-scroll::-webkit-scrollbar-thumb  { background: var(--dark-border); border-radius: 2px; }
 
     /* Wordmark */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
     .wordmark {
       font-family: var(--font-display);
       font-size: 21px;
       color: var(--accent);
       letter-spacing: 0.14em;
-      margin-bottom: 22px;
+    }
+
+    /* Language toggle: switches text for this visit only. Nothing is
+       stored (no cookies, no localStorage) and nothing is tracked. */
+    .lang-toggle {
+      display: flex;
+      border: 1px solid var(--dark-border-hi);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    .lang-toggle button {
+      background: transparent;
+      border: 0;
+      color: var(--gray);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: background var(--ease), color var(--ease);
+    }
+    .lang-toggle button[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--black);
+    }
+    .lang-toggle button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
     }
 
     /* Profile */
@@ -662,21 +697,27 @@
   <div class="left-col">
     <div class="left-scroll">
 
-      <div class="wordmark">P&amp;B</div>
+      <div class="topbar">
+        <div class="wordmark">P&amp;B</div>
+        <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+        </div>
+      </div>
 
       <div class="profile">
         <div class="avatar">P&amp;B</div>
         <div class="profile-name">PANCAKES &amp; BOOZE</div>
-        <div class="profile-tagline">Pop-Up Art Show &nbsp;·&nbsp; 40+ Cities</div>
+        <div class="profile-tagline" data-i18n="tagline">Pop-Up Art Show &nbsp;·&nbsp; 40+ Cities</div>
       </div>
 
       <div class="mobile-faq">
-        <div class="panel-section-label">Info</div>
+        <div class="panel-section-label" data-i18n="info">Info</div>
         <button class="btn-outline faq-toggle" type="button"
                 aria-expanded="false" aria-controls="faq-accordion-mobile">
           <div class="btn-outline-content">
-            <div class="btn-outline-title">FAQs</div>
-            <div class="btn-outline-sub">Artists, vendors &amp; live painting</div>
+            <div class="btn-outline-title" data-i18n="faqTitle">FAQs</div>
+            <div class="btn-outline-sub" data-i18n="faqSub">Artists, vendors &amp; live painting</div>
           </div>
           <span class="btn-outline-arrow">→</span>
         </button>
@@ -684,17 +725,17 @@
       </div>
 
       <div class="tour-header">
-        <div class="section-label">On Tour Now</div>
-        <div class="section-title">Upcoming Shows</div>
+        <div class="section-label" data-i18n="onTour">On Tour Now</div>
+        <div class="section-title" data-i18n="upcoming">Upcoming Shows</div>
       </div>
 
       <div class="shows-list" id="shows-list">
-        <div style="color:var(--gray);font-size:13px;padding:10px 0;">Loading shows…</div>
+        <div style="color:var(--gray);font-size:13px;padding:10px 0;" data-i18n="loading">Loading shows…</div>
       </div>
 
       <a class="city-notify"
          href="https://pancakesandbooze.com/locations#shows"
-         target="_blank" rel="noopener">
+         target="_blank" rel="noopener" data-i18n="notify">
         Don't see your city? Get notified
       </a>
 
@@ -708,12 +749,12 @@
   <div class="right-col" id="right-col">
     <div class="faq-standalone">
       <div class="faq-standalone-inner">
-        <div class="panel-section-label">Info</div>
+        <div class="panel-section-label" data-i18n="info">Info</div>
         <button class="btn-outline faq-toggle" type="button"
                 aria-expanded="false" aria-controls="faq-accordion-desktop">
           <div class="btn-outline-content">
-            <div class="btn-outline-title">FAQs</div>
-            <div class="btn-outline-sub">Artists, vendors &amp; live painting</div>
+            <div class="btn-outline-title" data-i18n="faqTitle">FAQs</div>
+            <div class="btn-outline-sub" data-i18n="faqSub">Artists, vendors &amp; live painting</div>
           </div>
           <span class="btn-outline-arrow">→</span>
         </button>
@@ -723,7 +764,7 @@
     <div class="right-main" id="right-main">
       <div class="empty-state" id="empty-state">
         <div class="empty-icon">📍</div>
-        <div class="empty-text">Select a show to see tickets &amp; applications</div>
+        <div class="empty-text" data-i18n="empty">Select a show to see tickets &amp; applications</div>
       </div>
       <div class="panel" id="panel" style="display:none;"></div>
     </div>
@@ -738,6 +779,103 @@
   let selectedSlug = null;
 
   const isMobile = () => window.innerWidth <= 768;
+
+  /* ── Language ──
+     Page language comes from the phone/browser language setting (the same
+     setting every browser already sends with each request). Nothing is
+     stored, nothing is sent anywhere, no location is used. The EN/ES toggle
+     switches language for this visit only.
+     Shows in SPANISH_SLUGS (or with "lang": "es" in the data) always render
+     their card and buttons in Spanish, whatever the page language. */
+  const SPANISH_SLUGS = ['mexicocity'];
+
+  const STRINGS = {
+    en: {
+      tagline:  'Pop-Up Art Show &nbsp;·&nbsp; 40+ Cities',
+      info:     'Info',
+      faqTitle: 'FAQs',
+      faqSub:   'Artists, vendors &amp; live painting',
+      onTour:   'On Tour Now',
+      upcoming: 'Upcoming Shows',
+      loading:  'Loading shows…',
+      none:     'Check back soon for upcoming shows.',
+      notify:   "Don't see your city? Get notified",
+      empty:    'Select a show to see tickets &amp; applications'
+    },
+    es: {
+      tagline:  'Exposición de arte pop-up &nbsp;·&nbsp; +40 ciudades',
+      info:     'Info',
+      faqTitle: 'Preguntas frecuentes',
+      faqSub:   'Artistas, vendedores y pintura en vivo (en inglés)',
+      onTour:   'De gira',
+      upcoming: 'Próximos shows',
+      loading:  'Cargando shows…',
+      none:     'Vuelve pronto para ver los próximos shows.',
+      notify:   '¿No ves tu ciudad? Recibe un aviso',
+      empty:    'Elige un show para ver boletos y solicitudes'
+    }
+  };
+
+  /* Text used on show cards and their ticket/apply panels */
+  const SHOW_STRINGS = {
+    en: {
+      doors: 'Doors', presale: p => p + ' presale', age: '21+',
+      tickets: 'Tickets', getTickets: 'Get Tickets', participate: 'Participate',
+      artistTitle: 'Exhibit Your Art', artistSub: 'Salon-style wall hang · No commission',
+      vendorTitle: 'Table Vendor', vendorSub: 'Table space · Goods &amp; more',
+      months: {}
+    },
+    es: {
+      doors: 'Puertas', presale: p => 'Preventa ' + p, age: '+21',
+      tickets: 'Boletos', getTickets: 'Comprar boletos', participate: 'Participa',
+      artistTitle: 'Exhibe tu arte', artistSub: 'Montaje estilo salón · Sin comisión',
+      vendorTitle: 'Vendedores', vendorSub: 'Espacio de mesa · Productos y más',
+      months: { Jan: 'Ene', Apr: 'Abr', Aug: 'Ago', Dec: 'Dic' }
+    }
+  };
+  /* Shows held in Mexico are 18+ */
+  const AGE_OVERRIDES = { mexicocity: '+18' };
+
+  function detectLang() {
+    const langs = (navigator.languages && navigator.languages.length)
+      ? navigator.languages : [navigator.language || 'en'];
+    return /^es\b/i.test(String(langs[0])) ? 'es' : 'en';
+  }
+
+  let lang = detectLang();
+
+  function showLang(show) {
+    if (show.lang === 'es' || show.lang === 'en') return show.lang;
+    return SPANISH_SLUGS.includes(show.slug) ? 'es' : lang;
+  }
+
+  function monthLabel(show, l) {
+    return SHOW_STRINGS[l].months[show.month] || show.month;
+  }
+
+  function applyStaticText() {
+    const t = STRINGS[lang];
+    document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (t[key] != null) el.innerHTML = t[key];   /* trusted, static strings only */
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+    });
+  }
+
+  function setLang(next) {
+    if (next === lang || !STRINGS[next]) return;
+    lang = next;
+    applyStaticText();
+    if (shows.length) {
+      const keep = selectedSlug;
+      renderShows(shows);
+      selectedSlug = null;
+      if (keep) handleCardClick(keep);
+    }
+  }
 
   /* ── Escape helpers ── */
   function esc(str) {
@@ -771,41 +909,44 @@
 
   /* ── Build link panel HTML ── */
   function buildPanel(show) {
+    const l = showLang(show);
+    const s = SHOW_STRINGS[l];
+
     const subtitleParts = [];
-    if (show.presale_price) subtitleParts.push(esc(show.presale_price) + ' presale');
-    subtitleParts.push('21+');
-    if (show.doors) subtitleParts.push('Doors ' + esc(show.doors));
+    if (show.presale_price) subtitleParts.push(s.presale(esc(show.presale_price)));
+    subtitleParts.push(AGE_OVERRIDES[show.slug] || s.age);
+    if (show.doors) subtitleParts.push(s.doors + ' ' + esc(show.doors));
     const subtitle = subtitleParts.join(' · ');
 
     const chipLabel = esc(show.city) + (show.state ? ', ' + esc(show.state) : '') +
-                      ' · ' + esc(show.month) + ' ' + esc(show.day);
+                      ' · ' + esc(monthLabel(show, l)) + ' ' + esc(show.day);
 
     return `
-      <div class="show-chip">
+      <div class="show-chip" lang="${l}">
         <span>📅</span>
         <span>${chipLabel}</span>
       </div>
 
-      <div class="panel-section">
-        <div class="panel-section-label">Tickets</div>
+      <div class="panel-section" lang="${l}">
+        <div class="panel-section-label">${s.tickets}</div>
         <a class="btn-primary"
            href="${escAttr(addUtm(show.ticket_link, show.slug, 'tickets'))}"
            target="_blank" rel="noopener"
            data-slug="${escAttr(show.slug)}" data-action="tickets">
-          <span class="btn-primary-label">Get Tickets</span>
+          <span class="btn-primary-label">${s.getTickets}</span>
         </a>
         <div class="btn-subtitle">${subtitle}</div>
       </div>
 
-      <div class="panel-section">
-        <div class="panel-section-label">Participate</div>
+      <div class="panel-section" lang="${l}">
+        <div class="panel-section-label">${s.participate}</div>
         <a class="btn-outline"
            href="${escAttr(addUtm(show.artist_link, show.slug, 'artist-apply'))}"
            target="_blank" rel="noopener"
            data-slug="${escAttr(show.slug)}" data-action="artist">
           <div class="btn-outline-content">
-            <div class="btn-outline-title">Exhibit Your Art</div>
-            <div class="btn-outline-sub">Salon-style wall hang · No commission</div>
+            <div class="btn-outline-title">${s.artistTitle}</div>
+            <div class="btn-outline-sub">${s.artistSub}</div>
           </div>
         </a>
         <a class="btn-outline"
@@ -813,8 +954,8 @@
            target="_blank" rel="noopener"
            data-slug="${escAttr(show.slug)}" data-action="vendor">
           <div class="btn-outline-content">
-            <div class="btn-outline-title">Table Vendor</div>
-            <div class="btn-outline-sub">Table space · Goods &amp; more</div>
+            <div class="btn-outline-title">${s.vendorTitle}</div>
+            <div class="btn-outline-sub">${s.vendorSub}</div>
           </div>
         </a>
       </div>
@@ -848,15 +989,18 @@
     card.dataset.slug = show.slug;
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', `${show.city} ${show.month} ${show.day}`);
+    const l = showLang(show);
+    const month = monthLabel(show, l);
+    card.setAttribute('lang', l);
+    card.setAttribute('aria-label', `${show.city} ${month} ${show.day}`);
     card.innerHTML = `
       <div class="date-block">
-        <span class="date-month">${esc(show.month)}</span>
+        <span class="date-month">${esc(month)}</span>
         <span class="date-day">${esc(show.day)}</span>
       </div>
       <div class="show-info">
         <div class="show-city">${esc(show.city)}${show.state ? ', ' + esc(show.state) : ''}</div>
-        <div class="show-meta">${esc(show.venue)}${show.doors ? ' · Doors ' + esc(show.doors) : ''}</div>
+        <div class="show-meta">${esc(show.venue)}${show.doors ? ' · ' + SHOW_STRINGS[l].doors + ' ' + esc(show.doors) : ''}</div>
       </div>
       <svg class="chevron" viewBox="0 0 24 24" fill="none"
            stroke="currentColor" stroke-width="2.2"
@@ -940,7 +1084,7 @@
     list.innerHTML = '';
 
     if (!data.length) {
-      list.innerHTML = '<div style="color:var(--gray);font-size:13px;padding:10px 0;">Check back soon for upcoming shows.</div>';
+      list.innerHTML = '<div style="color:var(--gray);font-size:13px;padding:10px 0;">' + STRINGS[lang].none + '</div>';
       return;
     }
 
@@ -966,7 +1110,7 @@
       renderShows(shows);
     } catch (err) {
       const list = document.getElementById('shows-list');
-      list.innerHTML = '<div style="color:var(--gray);font-size:13px;padding:10px 0;">Check back soon for upcoming shows.</div>';
+      list.innerHTML = '<div style="color:var(--gray);font-size:13px;padding:10px 0;">' + STRINGS[lang].none + '</div>';
     }
   }
 
@@ -1118,6 +1262,10 @@
   });
 
   document.addEventListener('DOMContentLoaded', () => {
+    applyStaticText();
+    document.querySelectorAll('.lang-toggle button').forEach(b => {
+      b.addEventListener('click', () => setLang(b.dataset.lang));
+    });
     loadShows();
     loadFaq();
   });
