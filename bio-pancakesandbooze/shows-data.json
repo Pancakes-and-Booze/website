@@ -53,6 +53,19 @@
       "vendor_link": "https://www.voxxypresents.com/events/the-washington-dc-pancakes-booze-art-show/apply/593"
     },
     {
+      "slug": "raleigh",
+      "city": "Raleigh",
+      "state": "NC",
+      "venue": "Lincoln Theatre",
+      "month": "Mar",
+      "day": "04",
+      "doors": "7PM",
+      "presale_price": "17",
+      "ticket_link": "https://pnb-raleigh-mar-04-27.eventbrite.com/?aff=PBWebsite",
+      "artist_link": "https://www.voxxypresents.com/events/the-raleigh-pancakes-booze-art-show/apply/602",
+      "vendor_link": "https://www.voxxypresents.com/events/the-raleigh-pancakes-booze-art-show/apply/601"
+    },
+    {
       "slug": "orlando",
       "city": "Orlando",
       "state": "FL",
