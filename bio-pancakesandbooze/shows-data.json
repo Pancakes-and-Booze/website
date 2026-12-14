@@ -90,6 +90,19 @@
       "ticket_link": "https://pnb-orlando-3-6-27.eventbrite.com/?aff=PBWebsite",
       "artist_link": "https://www.voxxypresents.com/events/the-orlando-pancakes-booze-art-show/apply/595",
       "vendor_link": "https://www.voxxypresents.com/events/the-orlando-pancakes-booze-art-show/apply/596"
+    },
+    {
+      "slug": "nyc",
+      "city": "Brooklyn",
+      "state": "NY",
+      "venue": "The Brooklyn Monarch",
+      "month": "Mar",
+      "day": "11",
+      "doors": "7PM",
+      "presale_price": "17",
+      "ticket_link": "https://kyd.to/rCrMNa4v",
+      "artist_link": "https://www.voxxypresents.com/events/the-brooklyn-pancakes-booze-art-show-3/apply/606",
+      "vendor_link": "https://www.voxxypresents.com/events/the-brooklyn-pancakes-booze-art-show-3/apply/605"
     }
   ]
 }
